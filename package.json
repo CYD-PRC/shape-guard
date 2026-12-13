@@ -1,0 +1,81 @@
+{
+  "name": "@cyd-prc/dsh-shape-guard",
+  "version": "0.1.8",
+  "private": false,
+  "description": "Relay-content shape guard for the DeepSeek Harness agent: the content face beside entropy-guard's control face. Scans only content crossing a trust boundary, annotates and accounts by default, and denies only value-shaped credentials — recording label, offsets, and a span digest in the shared audit chain, never the hit value.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Wang Miaosheng (https://orcid.org/0009-0003-2767-2421)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CYD-PRC/dsh-shape-guard.git"
+  },
+  "homepage": "https://github.com/CYD-PRC/dsh-shape-guard#readme",
+  "bugs": {
+    "url": "https://github.com/CYD-PRC/dsh-shape-guard/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "tools",
+    "locale",
+    "test",
+    "sources",
+    "tests-r4r5",
+    "DESIGN-v1.md",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/core.test.mjs",
+    "invariants": "node tools/verify-invariants.mjs",
+    "verify": "node tools/verify-release.mjs --pack",
+    "release": "node tools/verify-release.mjs --pack --run-tests",
+    "chain": "node tools/verify-chain.mjs",
+    "live": "node tools/live-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "meta": {
+    "title": "Shape Guard",
+    "description": "Relay-content shape guard: value-shaped credentials crossing a trust boundary are denied, content shapes are annotated and accounted, and every hit lands in a tamper-evident chain that records the label and offsets but never the value."
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "entropy-guard",
+    "safety",
+    "guard",
+    "prompt-injection",
+    "credential-shape",
+    "audit-chain"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "dependencies": {
+    "@cyd-prc/dsh-audit-chain": "0.1.2"
+  },
+  "bundleDependencies": [
+    "@cyd-prc/dsh-audit-chain"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "title": "Shape Guard",
+    "description": "Relay-content shape guard: content crossing a trust boundary is annotated and accounted, value-shaped credentials are denied, and every hit lands in a tamper-evident audit chain that records the label and offsets but never the value."
+  },
+  "title": "Shape Guard",
+  "description": "Relay-content shape guard for the DeepSeek Harness agent: the content face beside entropy-guard's control face. Scans only relayed content, annotates and accounts by default, denies only value-shaped credentials."
+}

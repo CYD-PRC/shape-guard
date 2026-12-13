@@ -1,0 +1,32 @@
+MIT License
+
+Copyright (c) 2026 Wang Miaosheng (ORCID: 0009-0003-2767-2421)
+
+This package is the DeepSeek Harness binding of two production-live Python
+judges of the Entropy Runtime security layer. `lib/core.js` is a JavaScript port
+of `relay_shape.py` (the B15 carrier-shape and B17 auth-bypass families) and of
+`output.py::CRED_SHAPE_RULES` (the value-shape credential family, including the
+R5 boundary revisions). The remaining modules bind those judges to the Harness
+tool registry, the shared audit chain, and the scan surface.
+
+The ported rule tables are shape regexes. They contain no real credential, key,
+or secret value, and the ledger this package writes records labels, offsets, and
+span digests only.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,49 @@
+# Shape Guard bundle patch.
+#
+# Row id: `cyd-prc-shape-guard` — deliberately distinct from the sibling
+# `cyd-prc-entropy-guard` row.
+#
+# The row's `config` is the deployment's policy and survives DSH upgrades; every
+# field below is optional and falls back to the documented default. The full
+# shape is described in the bundle's README.md.
+- insert:
+    - id: cyd-prc-shape-guard
+      name: '@cyd-prc/dsh-shape-guard'
+      config:
+        enabled: true
+        # enforcement: observe | gate | strict
+        #   `observe` annotates and accounts for everything and denies nothing —
+        #     install here first, read `/shape status`, then turn enforcement on.
+        #   `gate` (default) denies value-shaped credentials on the way OUT only;
+        #     inbound hits are annotated and accounted, so a fetched page that
+        #     carries material is visible in the chain without the fetch failing.
+        #   `strict` also denies them INBOUND, so such a page is blocked instead
+        #     of entering the context.
+        #   The credential family is the only family any mode can deny; the auth
+        #   and carrier families always annotate.
+        enforcement: gate
+        # annotateIsSilent: true
+        #   Shape hits are recorded but never surfaced to the model: no "that was
+        #   close" feedback, so the threshold cannot be probed. Set false only if
+        #   you accept that trade.
+        # surface:
+        #   send_message: { args: true, result: false }
+        #   web_fetch:    { args: false, result: true }
+        #   A deployment may switch a *named* surface on or off. It cannot invent a
+        #   reason for a face this build has not reasoned about, and it cannot
+        #   un-exclude one: exclusions are checked before the name-fragment
+        #   heuristics and win.
+        # contentKeys: [ content, old_string, new_string, text, justification ]
+        #   Argument keys treated as document content rather than relay text.
+        #   Never scanned, on any tool — this is the #1 false-positive source.
+        # audit: { dir: null }
+        #   null = the entropy-guard chain directory, so `shape_flag` entries land
+        #   in the same chain as the `gate_decision` entries they belong beside.
+        #   '' disables the on-disk chain (memory only); any other string is used
+        #   verbatim.
+        # humanCommands: true   # registers /shape
+        # statusTool: true      # registers the read-only shape_status tool
+        # maxScanChars: 262144
+        # maxScanDepth: 16
+        #   Bounds on the walk of a payload, so a guard that runs synchronously
+        #   before dispatch cannot be turned into a hang.
